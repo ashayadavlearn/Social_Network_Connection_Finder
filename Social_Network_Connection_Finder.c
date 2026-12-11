@@ -43,6 +43,21 @@ struct Graph *createGraph(int vertices)
     return graph;
 }
 
+int edgeExists(struct Graph *graph, int src, int dest)
+{
+    struct Node *temp = graph->adj[src];
+
+    while (temp != NULL)
+    {
+        if (temp->vertex == dest)
+            return 1;
+
+        temp = temp->next;
+    }
+
+    return 0;
+}
+
 // Add Edge (Undirected)
 void addEdge(struct Graph *graph, int src, int dest)
 {
