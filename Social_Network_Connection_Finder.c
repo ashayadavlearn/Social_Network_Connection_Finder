@@ -225,22 +225,29 @@ int main()
         printf("Friendship %d: ", i + 1);
         scanf("%d%d", &src, &dest);
 
-        if (src >= vertices || dest >= vertices || src < 0 || dest < 0 || src == dest)
+        if (src >= vertices || dest >= vertices || src < 0 || dest < 0)
         {
-            printf("Invalid users!\n");
-            i--;
-            continue;
-        }
-
-       if (edgeExists(graph, src, dest))
-      {
-          printf("Friendship already exists!\n");
-          i--;
+           printf("Invalid users!\n");
+           i--;
            continue;
+        }
+   
+       if (src == dest)
+       {
+          printf("A user cannot be friends with themselves!\n");
+          i--;
+          continue;
        }
 
-       addEdge(graph, src, dest);
-    }
+      if (edgeExists(graph, src, dest))
+      {
+         printf("Friendship already exists!\n");
+        i--;
+        continue;
+      }
+
+      addEdge(graph, src, dest);
+   }
 
     while (1)
     {
